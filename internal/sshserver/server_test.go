@@ -110,8 +110,30 @@ func TestShellRequiresPty(t *testing.T) {
 	defer c.Close()
 	sess, _ := c.NewSession()
 	defer sess.Close()
-	if err := sess.Shell(); err == nil {
-		t.Error("un shell sans terminal doit être refusé")
+	expectRefusal(t, sess, "", "terminal est nécessaire")
+}
+
+// expectRefusal lance command (shell si vide) et vérifie que la session se
+// termine avec le code 1 et que le motif du refus est affiché au client.
+func expectRefusal(t *testing.T, sess *ssh.Session, command, want string) {
+	t.Helper()
+	stderr := &syncBuffer{}
+	sess.Stderr = stderr
+	var err error
+	if command == "" {
+		err = sess.Shell()
+	} else {
+		err = sess.Start(command)
+	}
+	if err != nil {
+		t.Fatalf("la requête doit être acceptée pour pouvoir afficher le motif : %v", err)
+	}
+	var exitErr *ssh.ExitError
+	if err := sess.Wait(); !errors.As(err, &exitErr) || exitErr.ExitStatus() != 1 {
+		t.Errorf("fin de session = %v, attendu le code de sortie 1", err)
+	}
+	if !strings.Contains(stderr.String(), want) {
+		t.Errorf("message affiché = %q, attendu %q", stderr.String(), want)
 	}
 }
 
@@ -181,9 +203,7 @@ func TestClientCannotOpenAdminTUI(t *testing.T) {
 	sess, _ := c.NewSession()
 	defer sess.Close()
 	_ = sess.RequestPty("xterm", 24, 80, ssh.TerminalModes{})
-	if err := sess.Start("admin"); err == nil {
-		t.Error("un client ne doit pas pouvoir lancer la TUI admin")
-	}
+	expectRefusal(t, sess, "admin", "réservée aux administrateurs")
 }
 
 func TestCRLFWriter(t *testing.T) {

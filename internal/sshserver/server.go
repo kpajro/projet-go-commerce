@@ -256,7 +256,10 @@ func (s *Server) handleSession(ctx context.Context, ch ssh.Channel, reqs <-chan 
 					continue
 				}
 				if err := start(mode); err != nil {
-					_ = req.Reply(false, nil)
+					// On accepte la requête avant d'écrire l'erreur : si on la
+					// refusait, le client SSH abandonnerait la session sans
+					// afficher la raison (« accès refusé… », « terminal requis »).
+					_ = req.Reply(true, nil)
 					_, _ = io.WriteString(ch.Stderr(), err.Error()+"\r\n")
 					_, _ = ch.SendRequest("exit-status", false, ssh.Marshal(struct{ Status uint32 }{1}))
 					return
