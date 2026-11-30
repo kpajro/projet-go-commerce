@@ -8,7 +8,7 @@
     .\scripts\dev.ps1 check
 #>
 param(
-    [ValidateSet('tidy', 'fmt', 'vet', 'build', 'test', 'run-server', 'run-client', 'run-admin', 'seed', 'docker-up', 'docker-down', 'docker-logs', 'psql', 'check', 'help')]
+    [ValidateSet('tidy', 'fmt', 'vet', 'build', 'test', 'run-server', 'run-client', 'run-admin', 'run-ssh', 'ssh', 'seed', 'docker-up', 'docker-down', 'docker-logs', 'psql', 'check', 'help')]
     [string]$Task = 'help'
 )
 
@@ -23,6 +23,8 @@ switch ($Task) {
         go build -o bin/pgo-server.exe ./cmd/server
         go build -o bin/pgo-client.exe ./cmd/client
         go build -o bin/pgo-admin.exe ./cmd/admin
+        go build -o bin/pgo-sshserver.exe ./cmd/sshserver
+        go build -o bin/pgo-ssh.exe ./cmd/sshcli
         Write-Host "Binaires produits dans bin\" -ForegroundColor Green
     }
     'test'        { go test ./... -count=1 }
@@ -30,6 +32,8 @@ switch ($Task) {
     'run-client'  { go run ./cmd/client }
     'run-admin'   { go run ./cmd/admin }
     'seed'        { go run ./scripts/seed }
+    'run-ssh'     { go run ./cmd/sshserver }
+    'ssh'         { go run ./cmd/sshcli connect }
     'docker-up'   { docker compose up -d --build }
     'docker-down' { docker compose down }
     'docker-logs' { docker compose logs -f }

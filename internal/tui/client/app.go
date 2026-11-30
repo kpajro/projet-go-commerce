@@ -11,6 +11,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 
 	"github.com/pajro/pgo/internal/apiclient"
+	"github.com/pajro/pgo/internal/domain"
 	"github.com/pajro/pgo/internal/tui/theme"
 )
 
@@ -31,10 +32,23 @@ type App struct {
 
 // New construit l'application pour l'API située à apiURL.
 func New(apiURL string) *App {
+	return newApp(apiclient.New(apiURL), nil)
+}
+
+// NewLoggedIn démarre directement connecté (utilisé par le serveur SSH, qui
+// a déjà authentifié l'utilisateur).
+func NewLoggedIn(apiURL, token string, user domain.User) *App {
+	api := apiclient.New(apiURL)
+	api.SetToken(token)
+	return newApp(api, &user)
+}
+
+func newApp(api *apiclient.Client, user *domain.User) *App {
 	sess := &Session{
-		API:    apiclient.New(apiURL),
+		API:    api,
 		Theme:  theme.New(),
 		Styles: NewStyles(),
+		User:   user,
 	}
 	spin := spinner.New()
 	spin.Spinner = spinner.Dot

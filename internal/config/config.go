@@ -18,6 +18,10 @@ type Config struct {
 	TokenSecret string
 	// durée de validité d'un jeton de session
 	TokenTTL time.Duration
+	// adresse d'écoute du serveur SSH
+	SSHAddr string
+	// chemin de la clé d'hôte SSH (générée au premier démarrage)
+	SSHHostKey string
 }
 
 // DefaultTokenSecret n'est acceptable qu'en développement : le serveur refuse
@@ -32,6 +36,8 @@ func Load() Config {
 		APIURL:      env("PGO_API_URL", "http://localhost:8080"),
 		TokenSecret: env("PGO_TOKEN_SECRET", DefaultTokenSecret),
 		TokenTTL:    duration("PGO_TOKEN_TTL", 24*time.Hour),
+		SSHAddr:     env("PGO_SSH_ADDR", ":2222"),
+		SSHHostKey:  env("PGO_SSH_HOST_KEY", ".ssh/pgo_host_ed25519"),
 	}
 }
 
