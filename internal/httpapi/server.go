@@ -36,8 +36,10 @@ type Deps struct {
 	Products store.Products
 	Carts    store.Carts
 	Orders   store.Orders
-	Tokens   *security.TokenSigner
-	Logger   *slog.Logger
+	// Stores d'administration (kpajro).
+	AdminProducts store.AdminProducts
+	Tokens        *security.TokenSigner
+	Logger        *slog.Logger
 	// Env vaut "dev", "docker", "prod"… Hors "prod", les codes envoyés par
 	// email (simulé) sont aussi renvoyés dans la réponse pour la démo.
 	Env string
