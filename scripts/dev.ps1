@@ -8,7 +8,7 @@
     .\scripts\dev.ps1 check
 #>
 param(
-    [ValidateSet('tidy', 'fmt', 'vet', 'build', 'test', 'run-server', 'run-client', 'run-admin', 'docker-up', 'docker-down', 'docker-logs', 'psql', 'check', 'help')]
+    [ValidateSet('tidy', 'fmt', 'vet', 'build', 'test', 'run-server', 'run-client', 'run-admin', 'seed', 'docker-up', 'docker-down', 'docker-logs', 'psql', 'check', 'help')]
     [string]$Task = 'help'
 )
 
@@ -29,6 +29,7 @@ switch ($Task) {
     'run-server'  { go run ./cmd/server }
     'run-client'  { go run ./cmd/client }
     'run-admin'   { go run ./cmd/admin }
+    'seed'        { go run ./scripts/seed }
     'docker-up'   { docker compose up -d --build }
     'docker-down' { docker compose down }
     'docker-logs' { docker compose logs -f }

@@ -43,6 +43,10 @@ run-client: ## Lance l'application client (TUI)
 run-admin: ## Lance l'application administrateur (TUI)
 	$(GO) run ./cmd/admin
 
+.PHONY: seed
+seed: ## Insère le jeu de démonstration (comptes + produits)
+	$(GO) run ./scripts/seed
+
 .PHONY: docker-up
 docker-up: ## Démarre PostgreSQL et l'application en conteneurs
 	$(COMPOSE) up -d --build
