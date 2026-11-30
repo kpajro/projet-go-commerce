@@ -77,6 +77,21 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case toastMsg:
 		return a, a.showToast(msg.text, msg.isErr)
 
+	case doneMsg:
+		a.sess.Busy = false
+		if msg.apply != nil {
+			msg.apply(a.sess)
+		}
+		var cmds []tea.Cmd
+		if msg.toast != "" {
+			cmds = append(cmds, a.showToast(msg.toast, false))
+		}
+		if msg.next != nil {
+			a.screen = msg.next(a.sess)
+			cmds = append(cmds, a.screen.Init())
+		}
+		return a, tea.Batch(cmds...)
+
 	case errMsg:
 		a.sess.Busy = false
 		if apiclient.IsCode(msg.err, "UNAUTHORIZED") && a.sess.LoggedIn() {
