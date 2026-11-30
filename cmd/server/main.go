@@ -59,6 +59,7 @@ func run() error {
 		DB:       db,
 		Users:    st,
 		Products: st,
+		Carts:    st,
 		Tokens:   tokens,
 		Logger:   slog.Default(),
 		Env:      cfg.Env,

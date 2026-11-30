@@ -253,6 +253,11 @@ func (c *catalogScreen) updateTable(msg tea.KeyMsg) (Screen, tea.Cmd) {
 			return c, navigate(newProductScreen(c.sess, p, c))
 		}
 		return c, nil
+	case key.Matches(msg, keyAdd):
+		if p, ok := c.selected(); ok {
+			return c, addToCart(c.sess, p, 1)
+		}
+		return c, nil
 	}
 	var cmd tea.Cmd
 	c.table, cmd = c.table.Update(msg)
@@ -298,7 +303,7 @@ func (c *catalogScreen) Keys() []key.Binding {
 			key.NewBinding(key.WithKeys("enter"), key.WithHelp("entrée/échap", "aller à la liste")),
 		}
 	}
-	return []key.Binding{keyUp, keyDown, keyDetail, keySearch, keyFilters, keyReset, keyPrev, keyNext, keyBack}
+	return []key.Binding{keyUp, keyDown, keyDetail, keyAdd, keySearch, keyFilters, keyReset, keyPrev, keyNext, keyBack}
 }
 
 // ---------- filtres ----------
