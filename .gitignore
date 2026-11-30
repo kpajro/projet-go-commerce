@@ -17,6 +17,7 @@ data/
 
 # Notes de travail locales (non versionnées)
 docs/
+PLAN.md
 
 # IDE / OS
 .idea/
