@@ -21,8 +21,8 @@ func (f *fakeProducts) SearchProducts(_ context.Context, flt domain.ProductFilte
 }
 
 func (f *fakeProducts) ProductByRef(_ context.Context, ref string) (domain.Product, error) {
-	if ref == "PDT-7D2K8N" {
-		return domain.Product{BusinessID: ref, PriceHTC: 10, PriceTTC: 12}, nil
+	if ref == "PDT-7D2K8N" || ref == "7" {
+		return domain.Product{ID: 7, BusinessID: "PDT-7D2K8N", PriceHTC: 10, PriceTTC: 12}, nil
 	}
 	return domain.Product{}, domain.ErrNotFound
 }

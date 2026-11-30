@@ -69,8 +69,14 @@ func (p *productScreen) Update(msg tea.Msg) (Screen, tea.Cmd) {
 		p.vp.SetContent(p.content())
 		return p, nil
 	case tea.KeyMsg:
-		if key.Matches(msg, keyBack) {
+		switch {
+		case key.Matches(msg, keyBack):
 			return p, navigate(p.back)
+		case key.Matches(msg, keyAdd):
+			if !p.sess.LoggedIn() {
+				return p, func() tea.Msg { return failed(errNotLoggedIn) }
+			}
+			return p, navigate(newQuantityScreen(p.sess, p.product, p))
 		}
 	}
 	var cmd tea.Cmd
@@ -81,5 +87,5 @@ func (p *productScreen) Update(msg tea.Msg) (Screen, tea.Cmd) {
 func (p *productScreen) View() string { return p.vp.View() }
 
 func (p *productScreen) Keys() []key.Binding {
-	return []key.Binding{keyUp, keyDown, keyBack}
+	return []key.Binding{keyUp, keyDown, keyAdd, keyBack}
 }
