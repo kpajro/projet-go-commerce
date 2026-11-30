@@ -38,6 +38,7 @@ type Deps struct {
 	Orders   store.Orders
 	// Stores d'administration (kpajro).
 	AdminProducts store.AdminProducts
+	AdminUsers    store.AdminUsers
 	Tokens        *security.TokenSigner
 	Logger        *slog.Logger
 	// Env vaut "dev", "docker", "prod"… Hors "prod", les codes envoyés par
