@@ -61,9 +61,11 @@ func run() error {
 		Products: st,
 		Carts:    st,
 		Orders:   st,
-		Tokens:   tokens,
-		Logger:   slog.Default(),
-		Env:      cfg.Env,
+
+		AdminProducts: st,
+		Tokens:        tokens,
+		Logger:        slog.Default(),
+		Env:           cfg.Env,
 	})
 
 	srv := &http.Server{

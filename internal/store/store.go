@@ -83,3 +83,16 @@ type Orders interface {
 	// RecordPayment enregistre un paiement ; s'il est capturé, la commande passe à « paid ».
 	RecordPayment(ctx context.Context, orderID int64, p domain.Payment) (domain.Order, error)
 }
+
+// ---------- administration (kpajro) ----------
+
+// AdminProducts gère le catalogue côté administration (F8).
+type AdminProducts interface {
+	// CreateProduct crée un produit avec un ID métier PDT-… généré.
+	CreateProduct(ctx context.Context, p domain.ProductPatch) (domain.Product, error)
+	// UpdateProduct modifie les champs non nil. ErrNotFound si le produit n'existe pas.
+	UpdateProduct(ctx context.Context, id int64, p domain.ProductPatch) (domain.Product, error)
+	// DeleteProduct supprime le produit (et ses lignes de panier) ; les
+	// commandes passées gardent leur copie du nom et du prix.
+	DeleteProduct(ctx context.Context, id int64) error
+}
