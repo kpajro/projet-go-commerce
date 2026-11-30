@@ -37,5 +37,25 @@ services:
     ports:
       - "8080:8080"
 
+  ssh:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: pgo-ssh
+    restart: unless-stopped
+    entrypoint: ["pgo-sshserver"]
+    depends_on:
+      - app
+    environment:
+      PGO_API_URL: "http://app:8080"
+      PGO_SSH_ADDR: ":2222"
+      PGO_SSH_HOST_KEY: "/data/ssh_host_ed25519"
+    ports:
+      - "2222:2222"
+    volumes:
+      # La clé d'hôte doit survivre aux redémarrages.
+      - sshkeys:/data
+
 volumes:
   pgdata:
+  sshkeys:

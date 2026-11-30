@@ -26,6 +26,8 @@ build: ## Compile les trois binaires dans bin\
 	$(GO) build -o bin/pgo-server.exe ./cmd/server
 	$(GO) build -o bin/pgo-client.exe ./cmd/client
 	$(GO) build -o bin/pgo-admin.exe ./cmd/admin
+	$(GO) build -o bin/pgo-sshserver.exe ./cmd/sshserver
+	$(GO) build -o bin/pgo-ssh.exe ./cmd/sshcli
 
 .PHONY: test
 test: ## Lance les tests
@@ -42,6 +44,10 @@ run-client: ## Lance l'application client (TUI)
 .PHONY: run-admin
 run-admin: ## Lance l'application administrateur (TUI)
 	$(GO) run ./cmd/admin
+
+.PHONY: run-ssh
+run-ssh: ## Lance le serveur SSH (port 2222)
+	$(GO) run ./cmd/sshserver
 
 .PHONY: seed
 seed: ## Insère le jeu de démonstration (comptes + produits)
