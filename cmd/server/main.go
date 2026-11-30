@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"log/slog"
 	"net/http"
@@ -12,6 +11,8 @@ import (
 	"time"
 
 	"github.com/pajro/pgo/internal/config"
+	"github.com/pajro/pgo/internal/httpapi"
+	"github.com/pajro/pgo/internal/security"
 	"github.com/pajro/pgo/internal/store/postgres"
 )
 
@@ -45,10 +46,28 @@ func run() error {
 	}
 	slog.Info("base de données prête", "env", cfg.Env)
 
+	tokens, err := security.NewTokenSigner(cfg.TokenSecret, cfg.TokenTTL)
+	if err != nil {
+		return err
+	}
+	if cfg.Env == "prod" && cfg.TokenSecret == config.DefaultTokenSecret {
+		return errors.New("PGO_TOKEN_SECRET doit être défini en production")
+	}
+
+	handler := httpapi.New(httpapi.Deps{
+		DB:     db,
+		Tokens: tokens,
+		Logger: slog.Default(),
+		Env:    cfg.Env,
+	})
+
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
-		Handler:           routes(db),
+		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       60 * time.Second,
 	}
 
 	go func() {
@@ -66,23 +85,4 @@ func run() error {
 		return err
 	}
 	return nil
-}
-
-func routes(db interface{ PingContext(ctx context.Context) error }) http.Handler {
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("GET /api/v1/version", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, http.StatusOK, map[string]string{
-			"name":    "pgo-api",
-			"version": "0.1.0",
-		})
-	})
-
-	return mux
-}
-
-func writeJSON(w http.ResponseWriter, status int, payload any) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(payload)
 }
