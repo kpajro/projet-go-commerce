@@ -56,11 +56,12 @@ func run() error {
 
 	st := postgres.NewStore(db)
 	handler := httpapi.New(httpapi.Deps{
-		DB:     db,
-		Users:  st,
-		Tokens: tokens,
-		Logger: slog.Default(),
-		Env:    cfg.Env,
+		DB:       db,
+		Users:    st,
+		Products: st,
+		Tokens:   tokens,
+		Logger:   slog.Default(),
+		Env:      cfg.Env,
 	})
 
 	srv := &http.Server{
