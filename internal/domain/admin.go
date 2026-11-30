@@ -1,6 +1,9 @@
 package domain
 
-import "strings"
+import (
+	"errors"
+	"strings"
+)
 
 // ProductPatch décrit une création ou une modification de produit par un
 // administrateur. En modification, un champ nil n'est pas changé ; en
@@ -49,3 +52,10 @@ func (p *ProductPatch) Validate(creating bool) error {
 	}
 	return nil
 }
+
+// ErrUserHasOrders : un compte qui a passé des commandes ne peut pas être
+// supprimé (l'historique des commandes doit être conservé).
+var ErrUserHasOrders = errors.New("impossible de supprimer un utilisateur qui a des commandes")
+
+// ErrSelfAction : un administrateur ne peut pas se supprimer ni retirer son propre rôle admin.
+var ErrSelfAction = errors.New("action impossible sur votre propre compte")

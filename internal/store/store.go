@@ -96,3 +96,16 @@ type AdminProducts interface {
 	// commandes passées gardent leur copie du nom et du prix.
 	DeleteProduct(ctx context.Context, id int64) error
 }
+
+// AdminUsers gère les comptes côté administration (F7).
+type AdminUsers interface {
+	ListUsers(ctx context.Context) ([]domain.User, error)
+	// AdminCreateUser crée un compte avec le rôle et l'état de confirmation choisis.
+	AdminCreateUser(ctx context.Context, email, passwordHash string, role domain.Role, confirmed bool) (domain.User, error)
+	// UpdateUser modifie l'email et/ou le rôle (nil = inchangé).
+	UpdateUser(ctx context.Context, id int64, email *string, role *domain.Role) (domain.User, error)
+	// DeleteUser supprime un compte. domain.ErrUserHasOrders s'il a des commandes.
+	DeleteUser(ctx context.Context, id int64) error
+	// ForceConfirmUser confirme un compte sans code.
+	ForceConfirmUser(ctx context.Context, id int64) (domain.User, error)
+}

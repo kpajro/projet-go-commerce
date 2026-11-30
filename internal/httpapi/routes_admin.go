@@ -12,6 +12,7 @@ import (
 // (401 sans jeton, 403 pour un compte client).
 func (s *Server) registerAdminRoutes(mux *http.ServeMux) {
 	s.registerAdminProductRoutes(mux) // routes_admin_products.go — F8
+	s.registerAdminUserRoutes(mux)    // routes_admin_users.go    — F7
 }
 
 // pathID lit un identifiant numérique dans le chemin.
