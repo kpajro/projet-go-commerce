@@ -89,6 +89,16 @@ func failed(err error) tea.Msg { return errMsg{err} }
 
 type clearToastMsg struct{ id int }
 
+// doneMsg conclut une action réussie. App l'exécute sur la goroutine de
+// l'interface (jamais dans la tea.Cmd, pour éviter les accès concurrents à
+// la Session) : apply modifie la session, puis toast s'affiche et next
+// (s'il est défini) devient l'écran courant.
+type doneMsg struct {
+	apply func(*Session)
+	toast string
+	next  func(*Session) Screen
+}
+
 // ---------- raccourcis communs ----------
 
 var (

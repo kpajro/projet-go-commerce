@@ -54,8 +54,10 @@ func run() error {
 		return errors.New("PGO_TOKEN_SECRET doit être défini en production")
 	}
 
+	st := postgres.NewStore(db)
 	handler := httpapi.New(httpapi.Deps{
 		DB:     db,
+		Users:  st,
 		Tokens: tokens,
 		Logger: slog.Default(),
 		Env:    cfg.Env,
