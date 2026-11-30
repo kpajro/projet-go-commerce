@@ -39,6 +39,7 @@ type Deps struct {
 	// Stores d'administration (kpajro).
 	AdminProducts store.AdminProducts
 	AdminUsers    store.AdminUsers
+	AdminStats    store.AdminStats
 	Tokens        *security.TokenSigner
 	Logger        *slog.Logger
 	// Env vaut "dev", "docker", "prod"… Hors "prod", les codes envoyés par

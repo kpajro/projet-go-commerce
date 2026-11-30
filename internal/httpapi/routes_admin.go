@@ -13,6 +13,7 @@ import (
 func (s *Server) registerAdminRoutes(mux *http.ServeMux) {
 	s.registerAdminProductRoutes(mux) // routes_admin_products.go — F8
 	s.registerAdminUserRoutes(mux)    // routes_admin_users.go    — F7
+	s.registerAdminOrderRoutes(mux)   // routes_admin_orders.go   — F6 + tableau de bord
 }
 
 // pathID lit un identifiant numérique dans le chemin.

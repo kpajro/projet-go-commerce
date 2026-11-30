@@ -109,3 +109,8 @@ type AdminUsers interface {
 	// ForceConfirmUser confirme un compte sans code.
 	ForceConfirmUser(ctx context.Context, id int64) (domain.User, error)
 }
+
+// AdminStats fournit les indicateurs du tableau de bord.
+type AdminStats interface {
+	Stats(ctx context.Context) (domain.Stats, error)
+}

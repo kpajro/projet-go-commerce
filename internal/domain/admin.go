@@ -59,3 +59,15 @@ var ErrUserHasOrders = errors.New("impossible de supprimer un utilisateur qui a 
 
 // ErrSelfAction : un administrateur ne peut pas se supprimer ni retirer son propre rôle admin.
 var ErrSelfAction = errors.New("action impossible sur votre propre compte")
+
+// Stats regroupe les indicateurs du tableau de bord administrateur.
+type Stats struct {
+	Users    int                 `json:"users"`
+	Clients  int                 `json:"clients"`
+	Products int                 `json:"products"`
+	Orders   int                 `json:"orders"`
+	ByStatus map[OrderStatus]int `json:"by_status"`
+	// Revenue est le chiffre d'affaires TTC encaissé (commandes payées,
+	// expédiées ou livrées).
+	Revenue float64 `json:"revenue"`
+}

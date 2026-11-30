@@ -64,6 +64,7 @@ func run() error {
 
 		AdminProducts: st,
 		AdminUsers:    st,
+		AdminStats:    st,
 		Tokens:        tokens,
 		Logger:        slog.Default(),
 		Env:           cfg.Env,
