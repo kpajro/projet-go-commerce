@@ -1,0 +1,26 @@
+# Binaires
+bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Environnement / secrets
+.env
+.env.*
+
+# Clés d'hôte SSH générées
+.ssh/
+
+# Données locales
+data/
+
+# Notes de travail locales (non versionnées)
+docs/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
